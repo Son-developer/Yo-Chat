@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Yo-Chat</string>
+    <string name="title_activity_main">Yo-Chat</string>
+    <string name="package_name">com.son8.yochat</string>
+    <string name="custom_url_scheme">com.son8.yochat</string>
+</resources>

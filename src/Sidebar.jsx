@@ -5,6 +5,7 @@ import { signOut } from "firebase/auth"; // Import hàm đăng xuất của Fire
 
 function Sidebar({ onSelectUser, currentUser }) {
     const [users, setUsers] = useState([]);
+    const colours = ["#ff4d4d", "#ff944d", "#ffdb4d", "#94ff4d", "#4dff88", "#4dd2ff", "#4d94ff", "#944dff"];
 
     useEffect(() => {
         if (!currentUser) return;
@@ -57,7 +58,7 @@ function Sidebar({ onSelectUser, currentUser }) {
                         onClick={() => onSelectUser(user)}
                         style={{ padding: "15px", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,0.1)", display: "flex", alignItems: "center", gap: "10px" }}
                     >
-                        <div style={{ width: "35px", height: "35px", borderRadius: "50%", backgroundColor: "#00adb5", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "bold" }}>
+                        <div style={{ width: "35px", height: "35px", borderRadius: "50%", backgroundColor: colours[Math.floor(Math.random() * colours.length)], display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "bold" }}>
                             {user.email ? user.email[0].toUpperCase() : "U"}
                         </div>
                         <span style={{ fontSize: "14px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{user.email}</span>

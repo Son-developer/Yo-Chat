@@ -1,17 +1,27 @@
 export class Message {
-    constructor(id, text, senderId, timestamp) {
+    constructor(id, text, senderId, timestamp, fileUrl = null, fileType = null, seen = false) {
         this.id = id;
         this.text = text;
-        this.senderId = senderId; // ID của người gửi (ví dụ: "abc123xyz")
+        this.senderId = senderId;
         this.timestamp = timestamp;
+        this.fileUrl = fileUrl;
+        this.fileType = fileType;
+        this.seen = seen;  // ← thêm dòng này
     }
 
     static fromFirestore(doc) {
         const data = doc.data();
-        return new Message(doc.id, data.text, data.senderId, data.timestamp);
+        return new Message(
+            doc.id,
+            data.text,
+            data.senderId,
+            data.timestamp,
+            data.fileUrl || null,
+            data.fileType || null,
+            data.seen || false  // ← thêm dòng này
+        );
     }
 
-    // Hàm OOP: Truyền ID của bạn vào để check xem có phải bạn gửi không
     isMine(currentUserId) {
         return this.senderId === currentUserId;
     }

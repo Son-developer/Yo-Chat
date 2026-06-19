@@ -55,11 +55,15 @@ function Login() {
                 placeholder="Mật khẩu"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") handleSubmit() }}
                 style={{ display: "block", width: "100%", marginBottom: 10, padding: 8, backgroundColor: "#222", color: "white", border: "1px solid #444", borderRadius: "5px" }}
             />
             {error && <p style={{ color: "red", fontSize: "14px" }}>{error}</p>}
-            <button onClick={handleSubmit} style={{ padding: "8px 20px", marginBottom: 10, backgroundColor: "#5017cb", color: "white", border: "none", borderRadius: "5px", cursor: "pointer", fontWeight: "bold" }}>
+            <button onClick={handleSubmit}
+                onKeyDown={(e) => { if (e.key === "Enter") handleSubmit(); }}
+                style={{ padding: "8px 20px", marginBottom: 10, backgroundColor: "#5017cb", color: "white", border: "none", borderRadius: "5px", cursor: "pointer", fontWeight: "bold" }}>
                 {isRegister ? "Đăng ký" : "Đăng nhập"}
+
             </button>
             <p style={{ fontSize: "14px" }}>
                 {isRegister ? "Đã có tài khoản?" : "Chưa có tài khoản?"}

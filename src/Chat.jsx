@@ -6,12 +6,28 @@ function Chat({ currentUser }) {
     const [selectedUser, setSelectedUser] = useState(null);
 
     return (
-        <div style={{ display: "flex", height: "100vh", width: "100vw" }}>
-            {/* Truyền currentUser vào Sidebar để nó biết đường lọc bỏ chính bạn ra khỏi danh bạ */}
-            <Sidebar onSelectUser={setSelectedUser} currentUser={currentUser} />
+        <div className="chat-app-wrapper" style={{ height: "100vh", width: "100vw", overflow: "hidden" }}>
 
-            {/* Truyền cả bạn (currentUser) và người bạn muốn chat (selectedUser) vào đây */}
-            <ChatArea currentUser={currentUser} selectedUser={selectedUser} />
+            {/* Nếu CHƯA chọn user: Hiển thị Sidebar */}
+            {!selectedUser && (
+                <div className="sidebar-view" style={{ width: "100%", height: "100%" }}>
+                    <Sidebar onSelectUser={setSelectedUser} currentUser={currentUser} />
+                </div>
+            )}
+
+            {/* Nếu ĐÃ chọn user: Hiển thị ChatArea */}
+            {selectedUser && (
+                <div className="chat-view" style={{ width: "100%", height: "100%" }}>
+                    {/* Nút quay lại để về danh sách chat */}
+                    <button
+                        onClick={() => setSelectedUser(null)}
+                        style={{ position: "absolute", top: "10px", left: "10px", zIndex: 10 }}
+                    >
+                        ⬅ Quay lại
+                    </button>
+                    <ChatArea currentUser={currentUser} selectedUser={selectedUser} />
+                </div>
+            )}
         </div>
     );
 }
